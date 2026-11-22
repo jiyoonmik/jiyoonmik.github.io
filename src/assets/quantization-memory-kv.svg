@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">정밀도에 따른 GPU 메모리 구성과 동시 처리 한계</title>
+  <desc id="desc">같은 GPU 메모리 안에서 BF16, FP8, INT4로 갈수록 모델 가중치가 차지하는 영역은 줄고 KV 캐시 영역은 약 1.6배, 1.9배로 늘어난다. 동시 처리 한계는 BF16 대비 FP8 약 2.3배, INT4 약 4배였다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .name { font: 700 20px sans-serif; fill: #22262c; text-anchor: end; }
+      .seg { font: 600 15px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .segb { font: 600 15px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .cap { font: 700 18px sans-serif; fill: #4a6a8c; text-anchor: start; }
+      .capsub { font: 400 14px sans-serif; fill: #5b6470; text-anchor: start; }
+      .legend { font: 400 15px sans-serif; fill: #5b6470; text-anchor: start; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f4f5f7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#d5d9df" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="440" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">가중치가 줄어든 만큼 KV 캐시가 늘고, 동시에 받을 수 있는 요청이 늘어난다</text>
+
+  <!-- column header -->
+  <text x="160" y="100" class="legend" style="text-anchor:start">같은 GPU 메모리 1장</text>
+  <text x="940" y="100" class="legend">동시 처리 한계 (BF16 대비)</text>
+
+  <!-- BF16 -->
+  <text x="140" y="148" class="name">BF16</text>
+  <rect x="160" y="118" width="736" height="48" rx="8" fill="url(#hatch)" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="160" y="118" width="352" height="48" rx="8" fill="#d5d9df" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="512" y="118" width="240" height="48" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="336" y="148" class="seg">가중치</text>
+  <text x="632" y="148" class="segb">KV 캐시</text>
+  <text x="940" y="142" class="cap">기준</text>
+  <text x="940" y="162" class="capsub">16비트 · 현재 운영 정밀도</text>
+
+  <!-- FP8 -->
+  <text x="140" y="228" class="name">FP8</text>
+  <rect x="160" y="198" width="736" height="48" rx="8" fill="url(#hatch)" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="160" y="198" width="206" height="48" rx="8" fill="#d5d9df" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="366" y="198" width="389" height="48" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="263" y="228" class="seg">가중치 약 0.6</text>
+  <text x="560" y="228" class="segb">KV 캐시 약 1.6배</text>
+  <text x="940" y="222" class="cap">약 2.3배</text>
+  <text x="940" y="242" class="capsub">8비트 · 공식 원본을 기동 시 변환</text>
+
+  <!-- INT4 -->
+  <text x="140" y="308" class="name">INT4</text>
+  <rect x="160" y="278" width="736" height="48" rx="8" fill="url(#hatch)" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="160" y="278" width="136" height="48" rx="8" fill="#d5d9df" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="296" y="278" width="461" height="48" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="228" y="308" class="seg">약 0.4</text>
+  <text x="526" y="308" class="segb">KV 캐시 약 1.9배</text>
+  <text x="940" y="302" class="cap">약 4배</text>
+  <text x="940" y="322" class="capsub">4비트 · 외부 변환본(AWQ)</text>
+
+  <!-- legend -->
+  <rect x="160" y="370" width="22" height="16" rx="3" fill="#d5d9df" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="192" y="384" class="legend">모델 가중치</text>
+  <rect x="320" y="370" width="22" height="16" rx="3" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="352" y="384" class="legend">KV 캐시 (생성 중 앞 내용을 기억하는 공간)</text>
+  <rect x="690" y="370" width="22" height="16" rx="3" fill="url(#hatch)" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="722" y="384" class="legend">실행 여유·기타</text>
+  <text x="160" y="414" class="capsub">비율은 BF16 대비 대략적인 값</text>
+</svg>
