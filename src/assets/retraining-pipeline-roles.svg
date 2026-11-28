@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">재학습 파이프라인에서 Airflow, Kubernetes, MLflow의 역할</title>
+  <desc id="desc">Airflow DAG가 데이터 준비, 학습, 평가, 검증 게이트, 등록과 alias 갱신, 배포와 사후 확인을 순서대로 실행한다. 작업은 Kubernetes 파드에서 실행되고 학습 결과는 MLflow Tracking에 기록된다. 게이트를 통과한 모델만 Registry에 등록되어 champion alias가 갱신되고, 서빙 Deployment가 이를 읽어 롤링 업데이트된다. 게이트를 통과하지 못하면 기존 champion이 유지된다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .lane { font: 700 15px sans-serif; fill: #5b6470; text-anchor: start; }
+      .lanesub { font: 400 14px sans-serif; fill: #7a828d; text-anchor: start; }
+      .task { font: 600 16px sans-serif; fill: #22262c; text-anchor: middle; }
+      .taskb { font: 700 16px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .box { font: 600 14px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .boxb { font: 600 14px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .note { font: 400 13px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .noteb { font: 600 13px sans-serif; fill: #4a6a8c; text-anchor: start; }
+      .fail { font: 600 13px sans-serif; fill: #a8645e; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a6a8c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="500" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">Airflow는 순서를, Kubernetes는 실행을, MLflow는 기록을 맡는다</text>
+
+  <!-- Airflow band -->
+  <rect x="40" y="76" width="1120" height="158" rx="14" fill="#f1f2f4" stroke="#d5d9df" stroke-width="2"/>
+  <text x="64" y="104" class="lane">Airflow DAG</text>
+  <text x="166" y="104" class="lanesub">실행 순서 · 의존성 · 재시도 · 실행 이력</text>
+
+  <!-- tasks -->
+  <rect x="64" y="122" width="150" height="64" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="139" y="160" class="task">데이터 준비·검사</text>
+  <rect x="246" y="122" width="150" height="64" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="321" y="160" class="task">학습</text>
+  <rect x="428" y="122" width="150" height="64" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="503" y="160" class="task">평가</text>
+  <rect x="610" y="122" width="150" height="64" rx="10" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="685" y="160" class="taskb">검증 게이트</text>
+  <rect x="792" y="122" width="150" height="64" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="867" y="160" class="task">등록·alias 갱신</text>
+  <rect x="974" y="122" width="150" height="64" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="1049" y="160" class="task">배포·사후 확인</text>
+
+  <line x1="214" y1="154" x2="242" y2="154" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="396" y1="154" x2="424" y2="154" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="578" y1="154" x2="606" y2="154" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="760" y1="154" x2="788" y2="154" stroke="#4a6a8c" stroke-width="2" marker-end="url(#arrb)"/>
+  <text x="774" y="138" class="noteb" style="text-anchor:middle">통과</text>
+  <line x1="942" y1="154" x2="970" y2="154" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- fail branch -->
+  <rect x="604" y="196" width="162" height="26" rx="6" fill="#f7eae9" stroke="#cf9f9b" stroke-width="1.5"/>
+  <text x="685" y="214" class="fail">미통과 → 기존 모델 유지</text>
+
+  <!-- Kubernetes lane -->
+  <rect x="40" y="250" width="1120" height="102" rx="14" fill="#f6f7f8" stroke="#d5d9df" stroke-width="2"/>
+  <text x="64" y="276" class="lane">Kubernetes</text>
+  <text x="160" y="276" class="lanesub">컨테이너 실행 · 자원 할당</text>
+
+  <!-- MLflow lane -->
+  <rect x="40" y="366" width="1120" height="102" rx="14" fill="#f6f7f8" stroke="#d5d9df" stroke-width="2"/>
+  <text x="64" y="392" class="lane">MLflow</text>
+  <text x="132" y="392" class="lanesub">실험 기록 · 모델 버전 관리</text>
+
+  <!-- connectors (drawn before boxes) -->
+  <line x1="321" y1="186" x2="321" y2="284" stroke="#8a929c" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+  <line x1="1049" y1="186" x2="1049" y2="284" stroke="#8a929c" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+  <line x1="867" y1="186" x2="867" y2="400" stroke="#8a929c" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+  <line x1="412" y1="334" x2="412" y2="400" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="422" y="372" class="note" style="text-anchor:start">파라미터·지표·모델 기록</text>
+  <path d="M942,425 L1049,425 L1049,338" fill="none" stroke="#4a6a8c" stroke-width="2" marker-end="url(#arrb)"/>
+  <text x="1040" y="394" class="noteb" style="text-anchor:end">@champion 로드</text>
+
+  <!-- K8s boxes -->
+  <rect x="64" y="288" width="514" height="46" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="321" y="317" class="box">태스크별 작업 파드 (학습은 GPU 노드, 끝나면 정리)</text>
+  <rect x="974" y="288" width="150" height="46" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="1049" y="317" class="box">서빙 Deployment</text>
+
+  <!-- MLflow boxes -->
+  <rect x="246" y="404" width="332" height="46" rx="10" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="412" y="433" class="box">Tracking: run마다 파라미터·지표·아티팩트</text>
+  <rect x="792" y="404" width="150" height="46" rx="10" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="867" y="433" class="boxb">Registry: 버전·alias</text>
+</svg>
