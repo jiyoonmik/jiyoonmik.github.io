@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">주간 재학습의 실행 시각과 데이터 구간</title>
+  <desc id="desc">11월 30일 주차 학습은 11월 23일 월요일 0시부터 11월 30일 월요일 0시 미만까지의 활동을 쓴다. 주간 실행은 월요일 오전 6시에 돌지만 데이터 경계는 같은 날 0시에 고정되므로, 월요일 새벽 2시에 들어온 활동은 다음 주차인 12월 7일 주차로 넘어간다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .tick { font: 600 15px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .ticksub { font: 400 13px sans-serif; fill: #7a828d; text-anchor: middle; }
+      .band { font: 700 16px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .bandg { font: 600 16px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .mono { font: 600 14px monospace; fill: #4a6a8c; text-anchor: middle; }
+      .monog { font: 600 14px monospace; fill: #7a828d; text-anchor: middle; }
+      .lab { font: 600 14px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .labr { font: 600 14px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .labb { font: 600 14px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .zoom { font: 700 15px sans-serif; fill: #5b6470; text-anchor: start; }
+    </style>
+  </defs>
+  <rect width="1200" height="470" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">실행은 월요일 06:00, 데이터 경계는 월요일 00:00</text>
+
+  <!-- week bands -->
+  <rect x="100" y="90" width="500" height="64" rx="10" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="350" y="118" class="band">11/30 주차 학습 구간</text>
+  <text x="350" y="141" class="mono">v1-20261130</text>
+  <rect x="600" y="90" width="500" height="64" rx="10" fill="#f4f5f7" stroke="#c3c8cf" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="850" y="118" class="bandg">12/7 주차 학습 구간</text>
+  <text x="850" y="141" class="monog">v1-20261207 (예정)</text>
+
+  <!-- axis -->
+  <line x1="100" y1="176" x2="1100" y2="176" stroke="#8a929c" stroke-width="2"/>
+  <line x1="100" y1="168" x2="100" y2="184" stroke="#8a929c" stroke-width="2"/>
+  <line x1="600" y1="160" x2="600" y2="192" stroke="#4a6a8c" stroke-width="3"/>
+  <line x1="1100" y1="168" x2="1100" y2="184" stroke="#8a929c" stroke-width="2"/>
+  <text x="100" y="206" class="tick">11/23 (월) 00:00</text>
+  <text x="600" y="206" class="tick">11/30 (월) 00:00</text>
+  <text x="1100" y="206" class="tick">12/7 (월) 00:00</text>
+
+  <!-- zoom connectors -->
+  <line x1="600" y1="212" x2="240" y2="280" stroke="#c3c8cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="600" y1="212" x2="960" y2="280" stroke="#c3c8cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- zoom panel -->
+  <rect x="200" y="280" width="800" height="160" rx="14" fill="#f1f2f4" stroke="#d5d9df" stroke-width="2"/>
+  <text x="224" y="308" class="zoom">11/30 월요일 새벽 확대</text>
+  <line x1="260" y1="372" x2="940" y2="372" stroke="#8a929c" stroke-width="2"/>
+  <!-- 00:00 at 300, 75px/h -->
+  <line x1="300" y1="344" x2="300" y2="400" stroke="#4a6a8c" stroke-width="3"/>
+  <text x="300" y="420" class="tick">00:00</text>
+  <text x="300" y="336" class="labb">데이터 경계</text>
+
+  <circle cx="450" cy="372" r="8" fill="#f7eae9" stroke="#a8645e" stroke-width="2"/>
+  <text x="450" y="420" class="tick">02:00</text>
+  <text x="450" y="336" class="labr">이 활동은 다음 주차로</text>
+
+  <rect x="738" y="360" width="24" height="24" rx="4" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="750" y="420" class="tick">06:00</text>
+  <text x="750" y="336" class="lab">주간 학습 실행</text>
+</svg>
