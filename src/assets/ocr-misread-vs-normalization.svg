@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+  <title id="title">오인식과 정상화 소실의 구분</title>
+  <desc id="desc">원문이 정상인지 오류인지와 OCR 출력이 원문과 같은지를 두 축으로 나누면 네 경우가 나온다. 원문 정상을 그대로 읽으면 정상, 틀리게 읽으면 오인식, 원문 오류를 그대로 읽으면 오류 보존, 정상 표현으로 바꿔 읽으면 정상화 소실이다. 이번 실측이 볼 수 있었던 것은 오인식뿐이고, 정상화 소실은 모든 모델이 같은 방향으로 고치면 교차 검증으로도 잡히지 않는다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .head { font: 700 16px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .row { font: 700 17px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .rowsub { font: 600 15px monospace; fill: #7a828d; text-anchor: middle; }
+      .lab { font: 700 19px sans-serif; fill: #22262c; text-anchor: start; }
+      .labb { font: 700 19px sans-serif; fill: #4a6a8c; text-anchor: start; }
+      .labr { font: 700 19px sans-serif; fill: #a8645e; text-anchor: start; }
+      .mono { font: 600 15px monospace; fill: #3a4048; text-anchor: start; }
+      .note { font: 400 14px sans-serif; fill: #5b6470; text-anchor: start; }
+      .noteb { font: 600 14px sans-serif; fill: #4a6a8c; text-anchor: start; }
+      .noter { font: 600 14px sans-serif; fill: #a8645e; text-anchor: start; }
+    </style>
+  </defs>
+  <rect width="1200" height="530" rx="24" fill="#fafafa"/>
+
+  <!-- column headers -->
+  <text x="510" y="102" class="head">OCR 출력이 원문과 같을 때</text>
+  <text x="950" y="102" class="head">OCR 출력이 원문과 다를 때</text>
+
+  <!-- row headers -->
+  <rect x="40" y="122" width="240" height="176" rx="12" fill="#f1f2f4" stroke="#d5d9df" stroke-width="2"/>
+  <text x="160" y="204" class="row">원문이 정상</text>
+  <text x="160" y="232" class="rowsub">대한민국</text>
+  <rect x="40" y="314" width="240" height="176" rx="12" fill="#f1f2f4" stroke="#d5d9df" stroke-width="2"/>
+  <text x="160" y="396" class="row">원문에 오류</text>
+  <text x="160" y="424" class="rowsub">대한민굳</text>
+
+  <!-- normal / same -->
+  <rect x="300" y="122" width="420" height="176" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="328" y="164" class="lab">정상</text>
+  <text x="328" y="198" class="mono">대한민국 → 대한민국</text>
+  <text x="328" y="236" class="note">원하는 결과</text>
+
+  <!-- normal / different : misread -->
+  <rect x="740" y="122" width="420" height="176" rx="12" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="768" y="164" class="labb">오인식</text>
+  <text x="768" y="198" class="mono">대한민국 → 대한민굴</text>
+  <text x="768" y="236" class="noteb">흔히 말하는 OCR 정확도가 보는 칸</text>
+  <text x="768" y="260" class="note">이번 실측이 볼 수 있었던 것은 여기까지</text>
+  <text x="768" y="282" class="note">모델끼리 어긋나면 교차 검증이 잡는다</text>
+
+  <!-- error / same : preserved -->
+  <rect x="300" y="314" width="420" height="176" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="328" y="356" class="lab">오류 보존</text>
+  <text x="328" y="390" class="mono">대한민굳 → 대한민굳</text>
+  <text x="328" y="428" class="note">원하는 결과. 검증 단계가 오류를 잡을 수 있다</text>
+  <text x="328" y="452" class="note">아직 측정하지 못한 칸</text>
+
+  <!-- error / different : normalized -->
+  <rect x="740" y="314" width="420" height="176" rx="12" fill="#f7eae9" stroke="#cf9f9b" stroke-width="2"/>
+  <text x="768" y="356" class="labr">정상화 소실</text>
+  <text x="768" y="390" class="mono">대한민굳 → 대한민국</text>
+  <text x="768" y="428" class="noter">찾아야 할 오류가 흔적 없이 사라진다</text>
+  <text x="768" y="452" class="note">모든 모델이 같이 고치면 교차 검증도 못 잡는다</text>
+</svg>

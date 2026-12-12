@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">무보정 교차 검증 처리 흐름</title>
+  <desc id="desc">PDF에서 텍스트 레이어가 있는 영역은 직접 추출해 기본선으로 쓰고, 이미지 영역만 잘라 여러 OCR 모델에 보정 없이 각각 넣는다. 모델 출력이 모두 일치하면 직접 추출 결과와 대조해 채택 후보로 두고, 하나라도 어긋나면 고르지 않고 오류 후보나 판독 보류로 표시한다. 정규화나 구조화 결과는 별도 필드에 두고 원문 전사를 덮어쓰지 않으며, 뒤의 검증 단계는 원문 전사를 입력으로 받는다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .box { font: 700 16px sans-serif; fill: #22262c; text-anchor: middle; }
+      .sub { font: 400 14px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .boxb { font: 700 16px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .subb { font: 400 14px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .boxr { font: 700 16px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .subr { font: 400 14px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .model { font: 600 14px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .edge { font: 400 13px sans-serif; fill: #7a828d; text-anchor: middle; }
+      .boxg { font: 600 15px sans-serif; fill: #7a828d; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="24" fill="#fafafa"/>
+  <!-- PDF -->
+  <rect x="50" y="220" width="130" height="80" rx="12" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="115" y="256" class="box">원고 PDF</text>
+  <text x="115" y="280" class="sub">페이지 단위</text>
+
+  <!-- text layer branch -->
+  <rect x="250" y="100" width="300" height="76" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="400" y="132" class="box">텍스트 레이어 있는 영역</text>
+  <text x="400" y="156" class="sub">직접 추출 · 좌표 저장 (기본선)</text>
+
+  <!-- image branch -->
+  <rect x="250" y="226" width="200" height="68" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="350" y="256" class="box">이미지 영역만</text>
+  <text x="350" y="278" class="sub">영역 분리</text>
+
+  <!-- models -->
+  <rect x="500" y="200" width="180" height="40" rx="8" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="590" y="225" class="model">모델 A · 무보정</text>
+  <rect x="500" y="250" width="180" height="40" rx="8" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="590" y="275" class="model">모델 B · 무보정</text>
+  <rect x="500" y="300" width="180" height="40" rx="8" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="590" y="325" class="model">모델 C · 무보정</text>
+
+  <!-- compare -->
+  <rect x="730" y="230" width="150" height="80" rx="12" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="805" y="264" class="box">영역별</text>
+  <text x="805" y="286" class="box">출력 비교</text>
+
+  <!-- outcomes -->
+  <rect x="930" y="110" width="230" height="96" rx="12" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="1045" y="142" class="boxb">모두 일치</text>
+  <text x="1045" y="166" class="subb">직접 추출과 대조</text>
+  <text x="1045" y="188" class="subb">채택 후보</text>
+  <rect x="930" y="330" width="230" height="96" rx="12" fill="#f7eae9" stroke="#cf9f9b" stroke-width="2"/>
+  <text x="1045" y="362" class="boxr">하나라도 불일치</text>
+  <text x="1045" y="386" class="subr">오류 후보 · 판독 보류</text>
+  <text x="1045" y="408" class="subr">어느 쪽도 고르지 않는다</text>
+
+  <!-- bottom row -->
+  <rect x="40" y="466" width="200" height="64" rx="12" fill="#f4f5f7" stroke="#c3c8cf" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="140" y="494" class="boxg">정규화 · 구조화 결과</text>
+  <text x="140" y="516" class="sub">별도 필드에 보관</text>
+  <rect x="280" y="466" width="420" height="64" rx="12" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="490" y="494" class="box">원문 전사</text>
+  <text x="490" y="516" class="sub">모델별 원시 출력 + 직접 추출, 덮어쓰지 않음</text>
+  <rect x="760" y="466" width="400" height="64" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="960" y="494" class="box">검증 단계</text>
+  <text x="960" y="516" class="sub">규칙 · 근거 검색 · AI 검증</text>
+
+  <!-- arrows (drawn after boxes) -->
+  <line x1="180" y1="244" x2="246" y2="150" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="180" y1="260" x2="246" y2="260" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="450" y1="252" x2="496" y2="222" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="450" y1="260" x2="496" y2="270" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="450" y1="268" x2="496" y2="316" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="680" y1="220" x2="726" y2="252" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="680" y1="270" x2="726" y2="270" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="680" y1="320" x2="726" y2="290" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="880" y1="252" x2="926" y2="184" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="880" y1="290" x2="926" y2="356" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="550" y1="138" x2="926" y2="146" stroke="#8a929c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="738" y="130" class="edge">대조 기준</text>
+  <line x1="590" y1="340" x2="590" y2="462" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="600" y="410" class="edge" style="text-anchor:start">원시 출력 저장</text>
+  <line x1="700" y1="498" x2="756" y2="498" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1045" y1="426" x2="1045" y2="462" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+</svg>
