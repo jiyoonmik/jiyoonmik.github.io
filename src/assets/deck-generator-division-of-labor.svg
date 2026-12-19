@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">프레젠테이션 생성기의 분업 구조</title>
+  <desc id="desc">관리문서에서 PPTX까지 다섯 계층을 지난다. 입력과 컨텍스트 구성은 코드가, 원고를 장별 마크다운으로 구성하는 일은 LLM이, 렌더와 높이 측정은 코드가, PowerPoint 구조 복원과 검증은 코드가, 최종 확정은 사람이 맡는다. 측정값은 다시 LLM에게 돌아가 넘친 장을 줄이게 하고, 컴포넌트가 줄어든 수정 결과는 코드가 되돌린다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .lead { font: 400 15px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .badge { font: 700 13px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .badgeb { font: 700 13px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .badged { font: 700 13px sans-serif; fill: #ffffff; text-anchor: middle; }
+      .box { font: 700 17px sans-serif; fill: #22262c; text-anchor: middle; }
+      .boxb { font: 700 17px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .sub { font: 400 14px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .subb { font: 400 14px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .edge { font: 400 14px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .edger { font: 600 13px sans-serif; fill: #a8645e; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="450" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">LLM은 장 구성만, 나머지는 코드와 사람이 맡는다</text>
+  <text x="600" y="82" class="lead">규칙으로 정의할 수 있으면 코드 · 내용 해석은 LLM · 되돌릴 수 없거나 최종 책임이 걸리면 사람</text>
+
+  <!-- 1 code -->
+  <rect x="40" y="130" width="200" height="160" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="104" y="144" width="72" height="24" rx="12" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="140" y="161" class="badge">코드</text>
+  <text x="140" y="204" class="box">입력·컨텍스트</text>
+  <text x="140" y="236" class="sub">시트 정규화</text>
+  <text x="140" y="258" class="sub">컨텍스트 JSON · 규칙 문서</text>
+
+  <!-- 2 LLM -->
+  <rect x="270" y="130" width="200" height="160" rx="14" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <rect x="334" y="144" width="72" height="24" rx="12" fill="#ffffff" stroke="#93abc6" stroke-width="1.5"/>
+  <text x="370" y="161" class="badgeb">LLM</text>
+  <text x="370" y="204" class="boxb">장 구성</text>
+  <text x="370" y="236" class="subb">md + 컴포넌트 태그</text>
+  <text x="370" y="258" class="subb">계획표 · 미이행 기록</text>
+
+  <!-- 3 code -->
+  <rect x="500" y="130" width="200" height="160" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="564" y="144" width="72" height="24" rx="12" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="600" y="161" class="badge">코드</text>
+  <text x="600" y="204" class="box">렌더·측정</text>
+  <text x="600" y="236" class="sub">Slidev 시안 PNG</text>
+  <text x="600" y="258" class="sub">넘침 · 빈 높이 (px)</text>
+
+  <!-- 4 code -->
+  <rect x="730" y="130" width="200" height="160" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <rect x="794" y="144" width="72" height="24" rx="12" fill="#f1f2f4" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="830" y="161" class="badge">코드</text>
+  <text x="830" y="204" class="box">PPTX 복원</text>
+  <text x="830" y="236" class="sub">마스터 · 개체 틀 · 표</text>
+  <text x="830" y="258" class="sub">못 알아보면 보고만</text>
+
+  <!-- 5 human -->
+  <rect x="960" y="130" width="200" height="160" rx="14" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <rect x="1024" y="144" width="72" height="24" rx="12" fill="#3a4048"/>
+  <text x="1060" y="161" class="badged">사람</text>
+  <text x="1060" y="204" class="box">확정</text>
+  <text x="1060" y="236" class="sub">PowerPoint 실물 확인</text>
+  <text x="1060" y="258" class="sub">장표 파일 md5 확인 후 기록</text>
+
+  <!-- forward arrows -->
+  <line x1="240" y1="210" x2="266" y2="210" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="470" y1="210" x2="496" y2="210" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="700" y1="210" x2="726" y2="210" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="930" y1="210" x2="956" y2="210" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- feedback loop -->
+  <path d="M600,290 L600,360 L370,360 L370,296" fill="none" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="485" y="348" class="edge">측정값(px)을 넣어 다시 요청</text>
+  <rect x="385" y="378" width="200" height="30" rx="15" fill="#f7eae9" stroke="#cf9f9b" stroke-width="1.5"/>
+  <text x="485" y="398" class="edger">컴포넌트가 줄면 되돌림</text>
+</svg>

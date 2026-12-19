@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">넘침 줄이기 루프</title>
+  <desc id="desc">넘침을 측정해 넘친 장마다 측정값을 넣어 LLM에게 줄이기를 요청한다. 수정 결과에서 컴포넌트가 줄었으면 파일을 되돌리고 다음 회차에 다시 시도하며, 지켰으면 그 장만 다시 렌더해 다시 측정한다. 이 과정을 최대 두 번 돌고, 그래도 넘치는 장은 사람에게 경고로 넘긴다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .box { font: 700 17px sans-serif; fill: #22262c; text-anchor: middle; }
+      .boxb { font: 700 17px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .boxr { font: 700 17px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .sub { font: 400 14px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .subb { font: 400 14px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .subr { font: 400 14px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .edge { font: 400 14px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .boxg { font: 600 16px sans-serif; fill: #5b6470; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">평가는 측정기가, 불변식은 검사기가 맡는다</text>
+
+  <!-- A measure -->
+  <rect x="60" y="200" width="200" height="90" rx="14" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="160" y="236" class="box">넘침 측정</text>
+  <text x="160" y="262" class="sub">시안 PNG의 잉크 최하단</text>
+
+  <!-- B LLM -->
+  <rect x="320" y="200" width="220" height="90" rx="14" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="430" y="236" class="boxb">줄이기 요청 (LLM)</text>
+  <text x="430" y="262" class="subb">이 파일만 · 측정값(px) 포함</text>
+
+  <!-- C check -->
+  <rect x="600" y="200" width="210" height="90" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="705" y="236" class="box">컴포넌트 수 비교</text>
+  <text x="705" y="262" class="sub">수정 전 vs 수정 후</text>
+
+  <!-- D1 revert -->
+  <rect x="880" y="110" width="270" height="80" rx="14" fill="#f7eae9" stroke="#cf9f9b" stroke-width="2"/>
+  <text x="1015" y="144" class="boxr">파일 되돌림</text>
+  <text x="1015" y="170" class="subr">다음 회차에 다시 시도</text>
+
+  <!-- D2 re-render -->
+  <rect x="880" y="300" width="270" height="80" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="1015" y="334" class="box">그 장만 다시 렌더</text>
+  <text x="1015" y="360" class="sub">고친 장만, 네 장씩 병렬</text>
+
+  <!-- exit -->
+  <rect x="40" y="420" width="300" height="64" rx="14" fill="#f4f5f7" stroke="#c3c8cf" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="190" y="448" class="boxg">최대 2회 뒤에도 넘치는 장</text>
+  <text x="190" y="470" class="sub">사람에게 경고로 넘김</text>
+
+  <!-- arrows -->
+  <line x1="260" y1="245" x2="316" y2="245" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="540" y1="245" x2="596" y2="245" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="568" y="232" class="edge">결과</text>
+  <line x1="810" y1="230" x2="876" y2="160" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="826" y="178" class="edge" style="text-anchor:end">줄었으면</text>
+  <line x1="810" y1="260" x2="876" y2="330" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="826" y="326" class="edge" style="text-anchor:end">지켰으면</text>
+  <path d="M1015,110 L1015,84 L200,84 L200,196" fill="none" stroke="#8a929c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <path d="M1015,380 L1015,400 L210,400 L210,294" fill="none" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="620" y="392" class="edge">다시 측정</text>
+  <line x1="110" y1="290" x2="110" y2="416" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+</svg>
