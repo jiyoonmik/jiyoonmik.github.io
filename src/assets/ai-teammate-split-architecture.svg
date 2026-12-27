@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="484" viewBox="0 0 1200 484" role="img" aria-labelledby="title desc">
+  <title id="title">수집 봇과 개인 AI MCP로 나눈 팀 AI 직원 구조</title>
+  <desc id="desc">Teams 채널 대화는 LLM 없는 수집 봇이, 공유 폴더와 공유 사서함은 Graph 수집기가, 개발 산출물과 회의록은 사람이 사내 위키에 넣는다. 사내 위키(SharePoint 전용 사이트)는 비밀값을 마스킹해 실제 값은 금고에 분리하고 위치와 이력만 저장한다. 조회는 각자의 AI 클라이언트가 MCP 서버를 통해 질문자 권한으로 걸러서 읽으며, 채널 내 검색 카드는 선택 사항으로 둔다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .lead { font: 400 15px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .col { font: 700 15px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .box { font: 700 16px sans-serif; fill: #22262c; text-anchor: middle; }
+      .boxb { font: 700 16px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .boxr { font: 700 15px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .boxg { font: 700 16px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .sub { font: 400 13.5px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .subr { font: 400 13.5px sans-serif; fill: #a8645e; text-anchor: middle; }
+      .step { font: 600 13.5px sans-serif; fill: #22262c; text-anchor: middle; }
+      .badge { font: 700 12.5px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .badgeb { font: 700 12.5px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .badged { font: 700 12.5px sans-serif; fill: #ffffff; text-anchor: middle; }
+      .edge { font: 600 13px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .mono { font: 600 13px monospace; fill: #4a6a8c; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="484" rx="24" fill="#fafafa"/>
+  <text x="600" y="46" class="title">수집은 LLM 없는 봇으로 위키에 쌓고, 조회는 각자의 AI가 MCP로 꺼낸다</text>
+
+  <g transform="translate(0,-26)">
+  <!-- Column headers -->
+  <text x="195" y="114" class="col">1. 수집</text>
+  <text x="600" y="114" class="col">2. 단일 지식 저장소</text>
+  <text x="1005" y="114" class="col">3. 조회 (답변 LLM 분리)</text>
+
+  <!-- Left column: collection sources -->
+  <rect x="40" y="130" width="310" height="82" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="195" y="164" class="box">Teams 채널 대화</text>
+  <text x="195" y="188" class="sub">수집 봇 · LLM 없음</text>
+
+  <rect x="40" y="228" width="310" height="82" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="195" y="262" class="box">공유 폴더 · 공유 사서함</text>
+  <text x="195" y="286" class="sub">Graph 변경 알림으로 자동 수집</text>
+
+  <rect x="40" y="326" width="310" height="82" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="195" y="360" class="box">개발 산출물 · 회의록</text>
+  <text x="195" y="384" class="sub">사람이 직접 등록 (기존 흐름 유지)</text>
+
+  <rect x="40" y="432" width="310" height="44" rx="12" fill="#f7eae9" stroke="#cf9f9b" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="195" y="459" class="boxr">1:1 DM · 개인 메일은 수집 제외</text>
+
+  <!-- Center column: single wiki & vault -->
+  <rect x="430" y="130" width="340" height="226" rx="16" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <rect x="480" y="144" width="240" height="24" rx="12" fill="#ffffff" stroke="#93abc6" stroke-width="1.5"/>
+  <text x="600" y="161" class="badgeb">사내 위키 (SharePoint 전용 사이트)</text>
+
+  <rect x="454" y="182" width="292" height="44" rx="10" fill="#ffffff" stroke="#93abc6" stroke-width="1.5"/>
+  <text x="600" y="209" class="step">비밀값 마스킹 · 원본 범위 태그</text>
+
+  <rect x="454" y="238" width="292" height="44" rx="10" fill="#ffffff" stroke="#93abc6" stroke-width="1.5"/>
+  <text x="600" y="265" class="step">문서 분할 · 위키화 (묶음 처리)</text>
+
+  <rect x="454" y="294" width="292" height="44" rx="10" fill="#ffffff" stroke="#93abc6" stroke-width="1.5"/>
+  <text x="600" y="321" class="step">키워드 색인 · 벡터 DB · 출처 연결</text>
+
+  <rect x="430" y="392" width="340" height="84" rx="14" fill="#f7eae9" stroke="#cf9f9b" stroke-width="2"/>
+  <text x="600" y="426" class="boxr">비밀값 금고 (Key Vault · 1Password)</text>
+  <text x="600" y="452" class="subr">위키에는 위치와 이력만</text>
+
+  <!-- Right column: query paths -->
+  <rect x="850" y="130" width="310" height="156" rx="14" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <rect x="955" y="150" width="100" height="24" rx="12" fill="#3a4048"/>
+  <text x="1005" y="167" class="badged">기본 조회</text>
+  <text x="1005" y="212" class="box">각자의 AI 클라이언트</text>
+  <text x="1005" y="240" class="sub">Claude 등에서 MCP 서버로 질의</text>
+  <text x="1005" y="264" class="sub">질문자 권한으로 원본 범위 필터</text>
+
+  <rect x="850" y="312" width="310" height="164" rx="14" fill="#f4f5f7" stroke="#c3c8cf" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="955" y="348" width="100" height="22" rx="11" fill="#ffffff" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="1005" y="364" class="badge">선택 사항</text>
+  <text x="1005" y="404" class="boxg">채널 내 검색 카드</text>
+  <text x="1005" y="430" class="sub">멘션 시 출처 링크만 반환 (LLM 없음)</text>
+
+
+  <!-- Arrows (drawn on top of all boxes) -->
+  <path d="M350,171 L390,171 L390,367 L350,367" fill="none" stroke="#8a929c" stroke-width="2"/>
+  <line x1="350" y1="269" x2="390" y2="269" stroke="#8a929c" stroke-width="2"/>
+  <line x1="390" y1="204" x2="448" y2="204" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Center to Vault -->
+  <line x1="600" y1="356" x2="600" y2="386" stroke="#cf9f9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="646" y="376" class="subr">값 분리</text>
+
+  <!-- Center to Right (MCP) -->
+  <line x1="774" y1="203" x2="844" y2="203" stroke="#8a929c" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="810" y="193" class="mono">MCP</text>
+
+  <!-- Center to Right (Optional card) -->
+  <line x1="770" y1="330" x2="844" y2="380" stroke="#8a929c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="818" y="340" class="edge">검색</text>
+  </g>
+</svg>
