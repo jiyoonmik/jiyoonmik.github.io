@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">층과 흐름으로 나눈 업무용 세컨드 브레인</title>
+  <desc id="desc">일하는 순간 에이전트가 결정 기록과 조사 문서, 커밋을 남기고 사람은 에이전트가 볼 수 없는 일만 하루 한 줄로 적는다. 수집 스크립트가 기간별 근거를 모으면 주간 노트가 정본이 되고, 보고용 문안과 결정 연대기는 주간 노트에서 파생된다. 회고는 주간 노트를 말아 올려 만들고, 남은 미결은 프로젝트 문서로 돌아간다. 중간 층 없이 원자료에서 바로 회고하면 다시 조사가 된다.</desc>
+  <defs>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #22262c; text-anchor: middle; }
+      .col { font: 700 15px sans-serif; fill: #3a4048; text-anchor: middle; }
+      .box { font: 700 16px sans-serif; fill: #22262c; text-anchor: middle; }
+      .boxb { font: 700 16px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .boxg { font: 700 16px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .small { font: 700 14px sans-serif; fill: #22262c; text-anchor: middle; }
+      .sub { font: 400 13.5px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .subb { font: 400 13.5px sans-serif; fill: #4a6a8c; text-anchor: middle; }
+      .edge { font: 600 13px sans-serif; fill: #5b6470; text-anchor: middle; }
+      .edger { font: 600 13.5px sans-serif; fill: #a8645e; text-anchor: middle; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cf9f9b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="490" rx="24" fill="#fafafa"/>
+  <text x="600" y="48" class="title">기록은 일하면서 남고, 회고는 주간 노트를 말아 올린다</text>
+
+  <!-- Column headers -->
+  <text x="170" y="92" class="col">1. 발생</text>
+  <text x="460" y="92" class="col">2. 수집</text>
+  <text x="750" y="92" class="col">3. 주간</text>
+  <text x="1040" y="92" class="col">4. 회고</text>
+
+  <!-- 1. 발생 -->
+  <rect x="40" y="170" width="260" height="90" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="170" y="206" class="box">에이전트가 남기는 기록</text>
+  <text x="170" y="233" class="sub">결정 기록 · 조사 문서 · 커밋</text>
+
+  <rect x="40" y="280" width="260" height="90" rx="14" fill="#f4f5f7" stroke="#c3c8cf" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="170" y="316" class="boxg">하루 한 줄 (사람)</text>
+  <text x="170" y="343" class="sub">에이전트 밖의 일 · 아직 시작 전</text>
+
+  <!-- 2. 수집 -->
+  <rect x="340" y="170" width="240" height="200" rx="14" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/>
+  <text x="460" y="250" class="box">수집 스크립트</text>
+  <text x="460" y="279" class="sub">기간별 · 프로젝트별 근거</text>
+  <text x="460" y="302" class="sub">결과는 저장하지 않음</text>
+
+  <!-- 3. 주간 -->
+  <rect x="620" y="170" width="260" height="90" rx="14" fill="#e7eef6" stroke="#93abc6" stroke-width="2"/>
+  <text x="750" y="206" class="boxb">주간 노트 (정본)</text>
+  <text x="750" y="233" class="subb">한 일 · 결정 · 미결 · 다음 주</text>
+
+  <rect x="620" y="300" width="125" height="70" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="682" y="330" class="small">보고용 문안</text>
+  <text x="682" y="352" class="sub">줄여서 내보냄</text>
+
+  <rect x="755" y="300" width="125" height="70" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="1.5"/>
+  <text x="817" y="330" class="small">결정 연대기</text>
+  <text x="817" y="352" class="sub">매주 덧붙임</text>
+
+  <!-- 4. 회고 -->
+  <rect x="920" y="170" width="240" height="200" rx="14" fill="#ffffff" stroke="#3a4048" stroke-width="2"/>
+  <text x="1040" y="250" class="box">월 · 분기 · 연 회고</text>
+  <text x="1040" y="279" class="sub">주간 노트를 말아 올림</text>
+  <text x="1040" y="302" class="sub">근거 없는 수치는 적지 않음</text>
+
+  <!-- Arrows: 발생 → 수집 -->
+  <path d="M300,215 L320,215 L320,325 L300,325" fill="none" stroke="#8a929c" stroke-width="2"/>
+  <line x1="320" y1="270" x2="336" y2="270" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 수집 → 주간 -->
+  <line x1="580" y1="215" x2="616" y2="215" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 주간 → 파생 -->
+  <line x1="682" y1="260" x2="682" y2="296" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="817" y1="260" x2="817" y2="296" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="750" y="284" class="edge">파생</text>
+
+  <!-- 주간 → 회고 -->
+  <line x1="880" y1="215" x2="916" y2="215" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Bypass (red): 원자료에서 바로 회고 -->
+  <path d="M170,168 L170,132 L1040,132 L1040,164" fill="none" stroke="#cf9f9b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrr)"/>
+  <text x="605" y="122" class="edger">중간 층 없이 원자료에서 바로 회고하면 다시 조사가 된다</text>
+
+  <!-- 환류 -->
+  <path d="M1040,370 L1040,420 L170,420 L170,374" fill="none" stroke="#8a929c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="605" y="446" class="edge">5. 환류: 남은 미결을 프로젝트 문서와 README에 반영 (확인 후)</text>
+</svg>
